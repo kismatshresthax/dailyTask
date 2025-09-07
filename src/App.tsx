@@ -1,17 +1,29 @@
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Header from "./component/Header";
+import Navigation from "./component/Navigation";
+import Footer from "./component/Footer";
+import ContactPage from "./component/ContactPage.jsx";
+import GalleryPage from "./component/GalleryPage.js";
+import Services from "./component/Services.js";
+import AboutUs from "./component/AboutUs.js";
+import Homepage from "./component/homepage/Homepage.js";
 
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import UserList from './pages/User/UserList';
-import UserDetail from './pages/User/UserDetail';
-
-const App= () => {
+function App() {
   return (
-    <Router>
+    <BrowserRouter>
+      <Header />
+      <Navigation />
       <Routes>
-        <Route path="/" element={<UserList />} />
-        <Route path="/user/:id" element={<UserDetail />} />
+        <Route path="/" element={<Homepage />} />
+        <Route path="/about" element={<AboutUs />} />
+
+        <Route path="/services" element={<Services />} />
+        <Route path="/gallery" element={<GalleryPage />} />
+        <Route path="/contact" element={<ContactPage />} />
       </Routes>
-    </Router>
+      <Footer />
+    </BrowserRouter>
   );
-};
+}
 
 export default App;
